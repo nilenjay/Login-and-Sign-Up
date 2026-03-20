@@ -1,6 +1,7 @@
 import 'package:bdcoetask1/signup.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:lottie/lottie.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -10,228 +11,243 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
-
-
-
-
   @override
   Widget build(BuildContext context) {
+    final screenHeight = MediaQuery.of(context).size.height;
+    final screenWidth = MediaQuery.of(context).size.width;
 
     return Scaffold(
-
-      body:
-      SingleChildScrollView(
-        child:  Stack(
-          children: [
-
-            Container(
-              child: Image.asset(
-                  'assets/Background.jpg'
-              ),
+      body: Stack(
+        children: [
+          // ✅ Lottie as full screen background
+          Positioned.fill(
+            child: Lottie.asset(
+              'assets/Space Theme Saturn Planet.json',
+              fit: BoxFit.cover,
+              repeat: true,
             ),
+          ),
 
-            Container(
-              padding: EdgeInsets.only(left: 35,top: 260),
+          // ✅ Main scrollable content on top
+          SafeArea(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.symmetric(horizontal: screenWidth * 0.08),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Login', style: TextStyle(
-                    fontSize: 35,
-                    fontWeight: FontWeight.bold,
-                  ),),
-                  SizedBox(
-                    height: 7,
+                  SizedBox(height: screenHeight * 0.32),
+
+                  // Title
+                  Text(
+                    'Login',
+                    style: TextStyle(
+                      fontSize: 38,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
                   ),
+                  SizedBox(height: 6),
+
+                  // Sign up row
                   Row(
                     children: [
-                      Text('Don\'t have a account?',style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 17,
-                        color: Colors.grey[600]
-                        
-                      ),),
-                      TextButton(onPressed: (){
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context)=> const Signup(),),
-                        );
-                      },
-                        child: const Text('Sign up',style: TextStyle(
-                            color: Colors.purple,
-
-                            fontWeight: FontWeight.bold
-                        ),),
-                      )
-                      
-
+                      Text(
+                        "Don't have an account?",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: Colors.white70,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const Signup(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          'Sign up',
+                          style: TextStyle(
+                            color: Colors.purpleAccent,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ),
                     ],
                   ),
 
-                  SizedBox(height: 25,),
+                  SizedBox(height: 20),
+
+                  // Phone Number Field
                   Container(
-                      constraints: const BoxConstraints(maxWidth: 300),
-                    padding: EdgeInsets.symmetric(vertical: 3,horizontal: 20),
-                    height: 53,
+                    width: double.infinity,
+                    height: 55,
+                    padding: EdgeInsets.symmetric(horizontal: 20),
                     decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.12),
                       borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: Colors.grey,width: 1.5),
+                      border: Border.all(color: Colors.white38, width: 1.5),
                     ),
                     child: Row(
                       children: [
-                        Text("+1",style: TextStyle(color: Colors.black,fontSize: 20),),
-                        SizedBox(width: 7,),
-                        SizedBox(
-                          height: 30,
-                          child: VerticalDivider(
-                            thickness: 1,
-                            color: Colors.grey,
-                          ),
+                        Text(
+                          "+1",
+                          style: TextStyle(color: Colors.white, fontSize: 16),
                         ),
-                        SizedBox(width: 10,),
+                        SizedBox(width: 8),
+                        Container(width: 1, height: 24, color: Colors.white38),
+                        SizedBox(width: 10),
                         Expanded(
-                          child:  TextField(
+                          child: TextField(
+                            style: TextStyle(color: Colors.white),
+                            keyboardType: TextInputType.phone,
                             decoration: InputDecoration(
-                                hint:
-                                Text("Phone Number",style:TextStyle(
-                                    color: Colors.black54,
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.bold ),
-                                ),
-                                border: InputBorder.none
+                              hintText: "Phone Number",
+                              hintStyle: TextStyle(
+                                color: Colors.white54,
+                                fontSize: 15,
+                              ),
+                              border: InputBorder.none,
+                              isDense: true,
+                              contentPadding: EdgeInsets.zero,
                             ),
-                            keyboardType: TextInputType.text,
                           ),
                         ),
-
-                      ], ),
+                      ],
+                    ),
                   ),
 
+                  SizedBox(height: 18),
 
-
-
-                  SizedBox(
-                    height: 30,
-                  ),
-                  Row(
-                    children: [
-                      Container(
-                        constraints: const BoxConstraints(maxWidth: 300),
-                          child: TextFormField(
+                  // Password Field
+                  Container(
+                    width: double.infinity,
+                    height: 55,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.12),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(color: Colors.white38, width: 1.5),
+                    ),
+                    child: Row(
+                      children: [
+                        SizedBox(width: 16),
+                        Icon(Icons.lock_outline, color: Colors.white54, size: 20),
+                        SizedBox(width: 10),
+                        Expanded(
+                          child: TextField(
                             obscureText: true,
+                            style: TextStyle(color: Colors.white),
                             decoration: InputDecoration(
-                              hintText: 'Password',
-                              hintStyle: TextStyle(color: Colors.grey[600],
-                                fontSize: 17,
-                                fontWeight: FontWeight.bold,
-
-                              ),
-                              prefixIcon: const Icon(Icons.lock_outline,color: Colors.grey,),
-                              suffixIcon: TextButton(onPressed: (){
-
-                              }, child: Text('Forgot?',style: TextStyle(
-                                color: Colors.purple,
+                              hintText: "Password",
+                              hintStyle: TextStyle(
+                                color: Colors.white54,
                                 fontSize: 15,
-                                fontWeight: FontWeight.bold,
                               ),
-                              ),
-                              ),
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(30),
-                                borderSide: BorderSide(
-                                  color: Colors.purple,
-                                  width: 1.5,
-                                ),
-                              ),
-                              contentPadding: EdgeInsets.symmetric(vertical: 16,horizontal: 20),
-                              floatingLabelBehavior: FloatingLabelBehavior.never,
+                              border: InputBorder.none,
+                              isDense: true,
+                              contentPadding: EdgeInsets.zero,
                             ),
-
-                          )
-                      )
-
-
-                    ],
+                          ),
+                        ),
+                        TextButton(
+                          onPressed: () {},
+                          child: Text(
+                            'Forgot?',
+                            style: TextStyle(
+                              color: Colors.purpleAccent,
+                              fontSize: 13,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
 
+                  SizedBox(height: 40),
 
-                  SizedBox(
-                    height: 50,
-                  ),
+                  // Login Button
                   Align(
-                      alignment: Alignment.centerRight,
+                    alignment: Alignment.centerRight,
+                    child: GestureDetector(
+                      onTap: () {},
                       child: Container(
-
-
-                        height: 50,
-                        width: 150,
-                        padding: EdgeInsets.all(10),
-                        margin: EdgeInsets.only(right: 50,),
+                        height: 52,
+                        width: 155,
                         decoration: BoxDecoration(
-                          color: Colors.purple,
-                          borderRadius: BorderRadius.circular(20),
+                          gradient: LinearGradient(
+                            colors: [Color(0xFF9B27AF), Color(0xFFCE4FC5)],
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                          ),
+                          borderRadius: BorderRadius.circular(26),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.purple.withOpacity(0.5),
+                              blurRadius: 12,
+                              offset: Offset(0, 5),
+                            ),
+                          ],
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text('Login ',style: TextStyle(
-
-                              fontSize: 17,
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),),
-
-                            Icon(
-                              Icons.login,
-                              color: Colors.white,
+                            Text(
+                              'Login',
+                              style: TextStyle(
+                                fontSize: 17,
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
+                            SizedBox(width: 8),
+                            Icon(Icons.arrow_forward, color: Colors.white, size: 20),
                           ],
                         ),
-                      )
-                  ),
-                  SizedBox(height: 100,),
-                  Container(
-                    margin: EdgeInsets.only(left: 65),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-
-                      children: [
-
-
-
-                        Icon(FontAwesomeIcons.apple,
-                          color: Colors.black,
-                          size: 30,
-                        ),
-                        SizedBox(
-                          width: 25,
-                        ),
-                        Icon(Icons.facebook,
-                          size: 30,
-                          color: Colors.blueAccent,
-                        ),
-                        SizedBox(
-                          width: 25,
-                        ),
-                        Image.asset("assets/google-logo-9808.png",height: 25,),
-                        SizedBox(
-                          width: 25,
-                        ),
-                        Icon(FontAwesomeIcons.twitter,size: 27,color: Colors.blueAccent,)
-
-
-                      ],
+                      ),
                     ),
-                  )
+                  ),
 
+                  SizedBox(height: 60),
+
+                  // Social Icons
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      _socialBtn(Icon(FontAwesomeIcons.apple, color: Colors.white, size: 22)),
+                      SizedBox(width: 20),
+                      _socialBtn(Icon(Icons.facebook, color: Colors.blueAccent, size: 26)),
+                      SizedBox(width: 20),
+                      _socialBtn(Image.asset("assets/google-logo-9808.png", height: 22)),
+                      SizedBox(width: 20),
+                      _socialBtn(Icon(FontAwesomeIcons.twitter, color: Colors.lightBlueAccent, size: 22)),
+                    ],
+                  ),
+
+                  SizedBox(height: 40),
                 ],
               ),
             ),
-
-
-          ],
-        ),
+          ),
+        ],
       ),
+    );
+  }
+
+  Widget _socialBtn(Widget icon) {
+    return Container(
+      height: 48,
+      width: 48,
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.12),
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white24),
+      ),
+      child: Center(child: icon),
     );
   }
 }
